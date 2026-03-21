@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getHero, heroImage, getRoleColor } from "@/lib/api";
+import { getHeroes, heroImage, getRoleColor } from "@/lib/api";
 import { RoleBadge } from "@/components/role-badge";
 
 export default async function HeroPage({
@@ -10,7 +10,13 @@ export default async function HeroPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const hero = await getHero(id);
+  const name = decodeURIComponent(id);
+
+  // Find hero from the full list — avoids relying on an uncertain per-hero endpoint
+  const heroes = await getHeroes();
+  const hero = heroes.find(
+    (h) => h.name.toLowerCase() === name.toLowerCase()
+  );
   if (!hero) notFound();
 
   const imgSrc = heroImage(hero.imageUrl ?? hero.hero_icon);
@@ -143,11 +149,11 @@ export default async function HeroPage({
           )}
 
           {/* Stats row */}
-          {(hero.attack_type || hero.difficulty) && (
+          {(hero.attack_type || hero.difficulty !== undefined) && (
             <div
               style={{
                 display: "flex",
-                gap: "24px",
+                gap: "32px",
                 marginBottom: "36px",
                 flexWrap: "wrap",
               }}
@@ -165,7 +171,10 @@ export default async function HeroPage({
               {hero.difficulty !== undefined && (
                 <StatChip
                   label="Difficulty"
-                  value={"★".repeat(hero.difficulty ?? 1) + "☆".repeat(3 - (hero.difficulty ?? 1))}
+                  value={
+                    "★".repeat(hero.difficulty ?? 1) +
+                    "☆".repeat(Math.max(0, 3 - (hero.difficulty ?? 1)))
+                  }
                 />
               )}
             </div>
@@ -186,76 +195,6 @@ export default async function HeroPage({
             >
               {hero.lore}
             </p>
-          )}
-
-          {/* Abilities */}
-          {hero.abilities && hero.abilities.length > 0 && (
-            <section>
-              <h2
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  letterSpacing: "0.16em",
-                  textTransform: "uppercase",
-                  color: "var(--red)",
-                  marginBottom: "16px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                }}
-              >
-                <div
-                  style={{
-                    width: "20px",
-                    height: "1px",
-                    background: "var(--red)",
-                  }}
-                />
-                Abilities
-              </h2>
-
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
-              >
-                {hero.abilities.map((ability, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      padding: "16px 20px",
-                      background: "var(--surface)",
-                      border: "1px solid var(--border)",
-                      clipPath:
-                        "polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%)",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "14px",
-                        fontWeight: 700,
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                        color: "var(--text)",
-                        marginBottom: "6px",
-                      }}
-                    >
-                      {ability.ability_name}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "14px",
-                        color: "var(--muted)",
-                        lineHeight: 1.65,
-                      }}
-                    >
-                      {ability.description}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
           )}
         </div>
       </div>

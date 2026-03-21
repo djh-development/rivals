@@ -11,7 +11,7 @@ export function HeroCard({ hero }: { hero: Hero }) {
   const [hovered, setHovered] = useState(false);
   const imgSrc = heroImage(hero.imageUrl ?? hero.hero_icon);
   const roleColor = getRoleColor(hero.role ?? "");
-  const slug = hero.name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+  const slug = encodeURIComponent(hero.name);
 
   return (
     <Link href={`/heroes/${slug}`} style={{ textDecoration: "none" }}>
