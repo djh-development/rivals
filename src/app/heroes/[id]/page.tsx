@@ -27,7 +27,7 @@ export default async function HeroPage({
       style={{
         maxWidth: "1200px",
         margin: "0 auto",
-        padding: "48px 24px 80px",
+        padding: "clamp(24px, 5vw, 48px) 20px 80px",
       }}
     >
       {/* Back link */}
@@ -44,22 +44,16 @@ export default async function HeroPage({
           textTransform: "uppercase",
           color: "var(--muted)",
           textDecoration: "none",
-          marginBottom: "48px",
+          marginBottom: "clamp(24px, 5vw, 48px)",
         }}
       >
         <span style={{ fontSize: "16px" }}>←</span> All Heroes
       </Link>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "clamp(220px, 28vw, 340px) 1fr",
-          gap: "56px",
-          alignItems: "start",
-        }}
-      >
+      <div className="hero-layout">
         {/* Portrait */}
         <div
+          className="hero-portrait"
           style={{
             position: "relative",
             aspectRatio: "3/4",

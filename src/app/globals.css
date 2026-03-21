@@ -60,3 +60,23 @@ body {
 .clip-sm {
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
 }
+
+/* Hero detail page */
+.hero-layout {
+  display: grid;
+  grid-template-columns: clamp(220px, 28vw, 340px) 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-portrait {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
