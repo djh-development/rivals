@@ -1,7 +1,7 @@
 import type { Hero, HeroDetail, PlayerData } from "./types";
 
 const API_BASE = "https://marvelrivalsapi.com/api/v1";
-export const IMAGE_BASE = "https://marvelrivalsapi.com/rivals";
+export const IMAGE_BASE = "https://marvelrivalsapi.com";
 
 function apiHeaders(): Record<string, string> {
   const key = process.env.MARVEL_RIVALS_API_KEY;
