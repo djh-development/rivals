@@ -8,11 +8,14 @@ function apiHeaders(): Record<string, string> {
   return key ? { "x-api-key": key } : {};
 }
 
+// 24-hour cache — game data only changes on weekly patches
+const GAME_DATA_REVALIDATE = 86400;
+
 export async function getHeroes(): Promise<Hero[]> {
   try {
     const res = await fetch(`${API_BASE}/heroes`, {
       headers: apiHeaders(),
-      next: { revalidate: 3600 },
+      next: { revalidate: GAME_DATA_REVALIDATE, tags: ["heroes"] },
     });
     if (!res.ok) return [];
     const data = await res.json();
@@ -26,7 +29,7 @@ export async function getHero(slug: string): Promise<HeroDetail | null> {
   try {
     const res = await fetch(`${API_BASE}/heroes/${encodeURIComponent(slug)}`, {
       headers: apiHeaders(),
-      next: { revalidate: 3600 },
+      next: { revalidate: GAME_DATA_REVALIDATE, tags: ["heroes"] },
     });
     if (!res.ok) return null;
     return res.json();
