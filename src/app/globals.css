@@ -72,11 +72,16 @@ body {
 @media (max-width: 640px) {
   .hero-layout {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .hero-portrait {
-    max-width: 260px;
-    margin: 0 auto;
+    /* Give fill image a concrete height; override inline aspect-ratio and clip-path */
+    height: 300px !important;
+    aspect-ratio: auto !important;
+    clip-path: none !important;
+    max-width: none;
+    margin: 0 -20px; /* bleed to page edges */
+    width: calc(100% + 40px);
   }
 }
